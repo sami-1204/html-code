@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Emoji</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#222;
+    overflow:hidden;
+}
+
+.face{
+    width:300px;
+    height:300px;
+    background:#FFD93D;
+    border-radius:50%;
+    position:relative;
+    box-shadow:0 0 40px rgba(255,217,61,.5);
+    cursor:pointer;
+}
+
+/* Eyes */
+
+.eye{
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:#fff;
+    border-radius:50%;
+    overflow:hidden;
+    top:70px;
+}
+
+.left{
+    left:55px;
+}
+
+.right{
+    right:55px;
+}
+
+/* Eyeball */
+
+.pupil{
+    width:28px;
+    height:28px;
+    background:#000;
+    border-radius:50%;
+    position:absolute;
+    left:21px;
+    top:21px;
+    transition:.05s linear;
+}
+
+/* Blink */
+
+.eye::after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:0%;
+    background:#FFD93D;
+    animation:blink 4s infinite;
+}
+
+@keyframes blink{
+
+0%,90%,100%{
+height:0%;
+}
+
+92%,98%{
+height:100%;
+}
+
+}
+
+/* Mouth */
+
+.mouth{
+    position:absolute;
+    width:120px;
+    height:25px;
+    background:#111;
+    left:50%;
+    bottom:60px;
+    transform:translateX(-50%);
+    border-radius:0 0 80px 80px;
+    transition:.4s;
+    overflow:hidden;
+}
+
+.mouth::after{
+    content:"";
+    position:absolute;
+    width:70px;
+    height:45px;
+    background:#ff5a7a;
+    border-radius:50%;
+    left:25px;
+    bottom:-25px;
+}
+
+/* Hover */
+
+.face:hover .mouth{
+    height:90px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="face">
+
+<div class="eye left">
+<div class="pupil"></div>
+</div>
+
+<div class="eye right">
+<div class="pupil"></div>
+</div>
+
+<div class="mouth"></div>
+
+</div>
+
+<script>
+
+const pupils=document.querySelectorAll(".pupil");
+
+document.addEventListener("mousemove",(e)=>{
+
+pupils.forEach(pupil=>{
+
+const eye=pupil.parentElement;
+
+const rect=eye.getBoundingClientRect();
+
+const eyeX=rect.left+rect.width/2;
+const eyeY=rect.top+rect.height/2;
+
+const angle=Math.atan2(e.clientY-eyeY,e.clientX-eyeX);
+
+const moveX=Math.cos(angle)*12;
+const moveY=Math.sin(angle)*12;
+
+pupil.style.transform=`translate(${moveX}px,${moveY}px)`;
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
