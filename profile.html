@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Card</title>
+
+    <style>
+
+        body{
+            background-color:rgb(135, 184, 203);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            width:800px;
+            height:500px;
+            background-color:#1e9bc5;
+            border-radius:20px;
+            padding:30px;
+        }
+
+        .top{
+            display:flex;
+        }
+
+        .profile{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            border:6px solid white;
+        }
+
+        .info{
+            margin-left:30px;
+        }
+
+        .info h1{
+            margin-bottom:5px;
+        }
+
+        .info p{
+            margin-top:0px;
+        }
+
+        .about{
+            margin-top:20px;
+            font-size:18px;
+        }
+
+        .stats{
+            display:flex;
+            gap:80px;
+            margin-top:30px;
+        }
+
+        .stats h2{
+            margin:0;
+        }
+
+        .buttons{
+            margin-top:40px;
+        }
+
+        .follow{
+            width:150px;
+            height:45px;
+            background:black;
+            color:white;
+            border:none;
+            border-radius:10px;
+        }
+
+        .view{
+            width:150px;
+            height:45px;
+            background:rgb(212, 207, 207);
+            border:2px solid black;
+            border-radius:10px;
+            margin-left:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="top">
+
+            <img src="profile image1.jpeg" class="profile">
+
+            <div class="info">
+                <h1>sameeksha gaikwad</h1>
+                <p>@samii12</p>
+            </div>
+
+        </div>
+
+        <div class="about">
+            i am a Computer Science student with basic knowledge of python programming 
+            i am passionate about coding
+            and eager to learn new technologies
+        </div>
+
+        <div class="stats">
+
+            <div>
+                <h2>15K</h2>
+                Views
+            </div>
+
+            <div>
+                <h2>82</h2>
+                Projects
+            </div>
+
+            <div>
+                <h2>1.3M</h2>
+                Followers
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button class="follow">Follow</button>
+            <button class="view">View Profile</button>
+        </div>
+
+    </div>
+
+</body>
+</html>
